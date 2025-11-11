@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roll or Regret - Truth & Dare Board Game</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary: #6a11cb;
+        --secondary: #2575fc;
+        --accent: #ff6b6b;
+        --success: #4caf50;
+        --warning: #ffc107;
+        --danger: #f44336;
+        --dark: #1a1a2e;
+        --light: #f8f9fa;
+        --card-bg: rgba(255, 255, 255, 0.1);
+        --card-border: rgba(255, 255, 255, 0.2);
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        text-align: center;
+      }
+
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        padding: 20px;
+      }
+
+      /* Registration Page Styles */
+      .registration-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        gap: 30px;
+      }
+
+      .game-title {
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        background: linear-gradient(to right, #ff6b6b, #ffd93d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        letter-spacing: 2px;
+      }
+
+      .game-subtitle {
+        font-size: 1.5rem;
+        opacity: 0.9;
+        margin-bottom: 40px;
+        max-width: 600px;
+      }
+
+      .registration-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 600px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--card-border);
+      }
+
+      .registration-title {
+        font-size: 2rem;
+        margin-bottom: 30px;
+        color: var(--light);
+      }
+
+      .player-inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .player-input {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 15px 20px;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .player-input:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-2px);
+      }
+
+      .player-input-color {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid white;
+      }
+
+      .player-input-field {
+        flex: 1;
+        padding: 12px 15px;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.9);
+        transition: all 0.3s ease;
+      }
+
+      .player-input-field:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+      }
+
+      .start-game-btn {
+        background: linear-gradient(to right, var(--accent), #ff8e53);
+        color: white;
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      }
+
+      .start-game-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(255, 107, 107, 0.6);
+      }
+
+      /* Game Page Styles */
+      .game-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding: 20px;
+        background: var(--card-bg);
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .game-title-small {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: linear-gradient(to right, #ff6b6b, #ffd93d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .game-container {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 30px;
+        margin-bottom: 30px;
+      }
+
+      .board-container {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--card-border);
+      }
+
+      .board {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        grid-template-rows: repeat(7, 1fr);
+        gap: 5px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        padding: 10px;
+        aspect-ratio: 1 / 1;
+      }
+
+      .cell {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        font-size: 0.8rem;
+        text-align: center;
+        padding: 5px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cell:hover {
+        transform: scale(1.05);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .cell.start {
+        background: linear-gradient(135deg, var(--success), #2e7d32);
+      }
+      .cell.end {
+        background: linear-gradient(135deg, #ff9800, #e65100);
+      }
+      .cell.dare {
+        background: linear-gradient(135deg, var(--danger), #b71c1c);
+      }
+      .cell.game {
+        background: linear-gradient(135deg, #2196f3, #0d47a1);
+      }
+      .cell.card {
+        background: linear-gradient(135deg, #9c27b0, #4a148c);
+      }
+      .cell.skip {
+        background: linear-gradient(135deg, var(--warning), #ff6f00);
+      }
+      .cell.reverse {
+        background: linear-gradient(135deg, #ff5722, #bf360c);
+      }
+      .cell.miss {
+        background: linear-gradient(135deg, #795548, #3e2723);
+      }
+      .cell.safe {
+        background: linear-gradient(135deg, #8bc34a, #33691e);
+      }
+      .cell.challenge {
+        background: linear-gradient(135deg, #00bcd4, #006064);
+      }
+      .cell.backward {
+        background: linear-gradient(135deg, #ff4081, #c2185b);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .cell-icon {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+      }
+
+      .player {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        transition: all 0.5s ease;
+      }
+
+      .player-1 {
+        background: #ffeb3b;
+        border: 2px solid #fbc02d;
+      }
+      .player-2 {
+        background: #e91e63;
+        border: 2px solid #c2185b;
+      }
+      .player-3 {
+        background: #00bcd4;
+        border: 2px solid #0097a7;
+      }
+      .player-4 {
+        background: #4caf50;
+        border: 2px solid #388e3c;
+      }
+
+      .game-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .control-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border-radius: 15px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--card-border);
+      }
+
+      .dice-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .dice-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+
+      .dice-label {
+        font-weight: bold;
+        font-size: 1.1rem;
+      }
+
+      .dice {
+        width: 70px;
+        height: 70px;
+        background: white;
+        border-radius: 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.8rem;
+        font-weight: bold;
+        color: #333;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: transform 0.3s ease;
+      }
+
+      .dice:hover {
+        transform: scale(1.1);
+      }
+
+      .dice.rolling {
+        animation: roll 0.5s ease-in-out infinite;
+      }
+
+      @keyframes roll {
+        0% {
+          transform: rotate(0deg);
+        }
+        25% {
+          transform: rotate(90deg);
+        }
+        50% {
+          transform: rotate(180deg);
+        }
+        75% {
+          transform: rotate(270deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .dice-info {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .direction-forward {
+        color: var(--success);
+      }
+      .direction-backward {
+        color: var(--danger);
+      }
+
+      .players-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .player-info {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .player-info:hover {
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .player-turn {
+        box-shadow: 0 0 0 3px gold;
+        background: rgba(255, 215, 0, 0.1);
+      }
+
+      .player-color {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+      }
+
+      .player-name {
+        flex: 1;
+        text-align: left;
+        font-weight: 600;
+      }
+
+      .player-cards {
+        display: flex;
+        gap: 5px;
+      }
+
+      .card-symbol {
+        font-size: 1.2rem;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        font-size: 1rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        flex: 1;
+      }
+
+      .roll-btn {
+        background: linear-gradient(to right, var(--accent), #ff8e53);
+        color: white;
+        box-shadow: 0 4px 10px rgba(255, 107, 107, 0.3);
+      }
+
+      .next-btn {
+        background: linear-gradient(to right, var(--secondary), #6a11cb);
+        color: white;
+        box-shadow: 0 4px 10px rgba(37, 117, 252, 0.3);
+      }
+
+      .reset-btn {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn:active {
+        transform: translateY(0);
+      }
+
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .challenge-box {
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 15px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        min-height: 250px;
+      }
+
+      .challenge-type {
+        font-size: 1.5rem;
+        font-weight: bold;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--warning);
+      }
+
+      .challenge-text {
+        font-size: 1.3rem;
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .card-action-btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+      }
+
+      .use-card-btn {
+        background: var(--warning);
+        color: #333;
+      }
+
+      .do-challenge-btn {
+        background: var(--success);
+        color: white;
+      }
+
+      .card-action-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .game-rules {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 25px;
+        margin-top: 20px;
+        text-align: left;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--card-border);
+      }
+
+      .game-rules h3 {
+        margin-bottom: 15px;
+        text-align: center;
+        color: var(--warning);
+        font-size: 1.5rem;
+      }
+
+      .rules-list {
+        list-style-type: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .rules-list li {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: flex-start;
+        padding: 8px 0;
+      }
+
+      .rules-list li:before {
+        content: "•";
+        margin-right: 10px;
+        color: var(--warning);
+        font-size: 1.2rem;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      footer {
+        margin-top: 30px;
+        opacity: 0.7;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .game-container {
+          grid-template-columns: 1fr;
+        }
+
+        .rules-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .game-title {
+          font-size: 3rem;
+        }
+
+        .registration-card {
+          padding: 30px 20px;
+        }
+
+        .game-header {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .board {
+          grid-template-columns: repeat(7, 1fr);
+          grid-template-rows: repeat(7, 1fr);
+        }
+
+        .cell {
+          font-size: 0.7rem;
+          padding: 3px;
+        }
+
+        .cell-icon {
+          font-size: 1.2rem;
+        }
+
+        .dice {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .game-title {
+          font-size: 2.5rem;
+        }
+
+        .player-input {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .player-input-field {
+          width: 100%;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+
+        .card-actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Registration Page -->
+      <div id="registration-page">
+        <div class="registration-container">
+          <div class="game-header">
+            <h1 class="game-title">Roll or Regret</h1>
+            <p class="game-subtitle">
+              The ultimate truth or dare board game adventure with friends!
+            </p>
+          </div>
+
+          <div class="registration-card">
+            <h2 class="registration-title">Enter Player Names</h2>
+            <div class="player-inputs">
+              <div class="player-input">
+                <div class="player-input-color player-1"></div>
+                <input
+                  type="text"
+                  class="player-input-field"
+                  id="player1-name"
+                  placeholder="Player 1 Name"
+                  maxlength="12"
+                />
+              </div>
+              <div class="player-input">
+                <div class="player-input-color player-2"></div>
+                <input
+                  type="text"
+                  class="player-input-field"
+                  id="player2-name"
+                  placeholder="Player 2 Name"
+                  maxlength="12"
+                />
+              </div>
+              <div class="player-input">
+                <div class="player-input-color player-3"></div>
+                <input
+                  type="text"
+                  class="player-input-field"
+                  id="player3-name"
+                  placeholder="Player 3 Name"
+                  maxlength="12"
+                />
+              </div>
+              <div class="player-input">
+                <div class="player-input-color player-4"></div>
+                <input
+                  type="text"
+                  class="player-input-field"
+                  id="player4-name"
+                  placeholder="Player 4 Name"
+                  maxlength="12"
+                />
+              </div>
+            </div>
+            <button class="start-game-btn" id="start-game-btn">
+              Start Adventure
+            </button>
+          </div>
+
+          <div class="game-rules">
+            <h3>How to Play</h3>
+            <ul class="rules-list">
+              <li>Each player starts with 5 cards</li>
+              <li>Roll both dice - one for movement, one for direction</li>
+              <li>
+                Even direction dice = Forward, Odd direction dice = Backward
+              </li>
+              <li>Follow the instructions on the space you land on</li>
+              <li>If you don't want to do a challenge, use a card instead</li>
+              <li>If you run out of cards, you must complete challenges</li>
+              <li>First player to reach the END wins!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Page (Initially Hidden) -->
+      <div id="game-page" class="hidden">
+        <div class="game-header">
+          <h1 class="game-title-small">Roll or Regret</h1>
+          <button class="btn reset-btn" id="reset-btn">Back to Menu</button>
+        </div>
+
+        <div class="game-container">
+          <div class="board-container">
+            <div class="board" id="game-board">
+              <!-- Board cells will be generated by JavaScript -->
+            </div>
+          </div>
+
+          <div class="game-controls">
+            <div class="control-card">
+              <div class="dice-container">
+                <div class="dice-row">
+                  <div class="dice-label">Movement Dice:</div>
+                  <div class="dice" id="dice-move">1</div>
+                </div>
+                <div class="dice-row">
+                  <div class="dice-label">Direction Dice:</div>
+                  <div class="dice" id="dice-direction">1</div>
+                </div>
+                <div class="dice-info">
+                  <span>Direction: <span id="current-direction">-</span></span>
+                  <span
+                    >Movement: <span id="current-movement">-</span> spaces</span
+                  >
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="btn roll-btn" id="roll-btn">Roll Dice</button>
+                <button class="btn next-btn" id="next-btn" disabled>
+                  Next Player
+                </button>
+              </div>
+            </div>
+
+            <div class="control-card">
+              <h3 style="margin-bottom: 15px; text-align: center">Players</h3>
+              <div class="players-info" id="players-info">
+                <!-- Player info will be generated by JavaScript -->
+              </div>
+            </div>
+
+            <div class="control-card">
+              <div class="challenge-box" id="challenge-box">
+                <div class="challenge-type" id="challenge-type">
+                  Welcome to Roll or Regret!
+                </div>
+                <div class="challenge-text" id="challenge-text">
+                  Roll the dice to start your adventure. Complete challenges and
+                  be the first to reach the end!
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="game-rules">
+          <h3>Game Rules</h3>
+          <ul class="rules-list">
+            <li>Each player starts with 5 cards</li>
+            <li>Roll both dice - one for movement, one for direction</li>
+            <li>
+              Even direction dice = Forward, Odd direction dice = Backward
+            </li>
+            <li>Follow the instructions on the space you land on</li>
+            <li>If you don't want to do a challenge, use a card instead</li>
+            <li>
+              If you run out of cards, you must complete challenges and cards
+              reduce to 3
+            </li>
+            <li>First player to reach the END wins!</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer>
+        <p>Have fun and play responsibly! 😊</p>
+      </footer>
+    </div>
+
+    <script>
+      // Game data
+      const boardLayout = [
+        { type: "start", text: "Start", icon: "🚩" },
+        { type: "dare", text: "Dare", icon: "🔥" },
+        { type: "game", text: "Mini Game", icon: "🎮" },
+        { type: "skip", text: "Skip", icon: "⏩" },
+        { type: "challenge", text: "Challenge", icon: "💥" },
+        { type: "truth", text: "Truth", icon: "🤔" },
+        { type: "card", text: "Card", icon: "💳" },
+        { type: "backward", text: "Go Back", icon: "🔙" },
+        { type: "game", text: "Mini Game", icon: "🎮" },
+        { type: "skip", text: "Skip", icon: "⏩" },
+        { type: "challenge", text: "Challenge", icon: "💥" },
+        { type: "truth", text: "Truth", icon: "🤔" },
+        { type: "dare", text: "Dare", icon: "🔥" },
+        { type: "reverse", text: "Reverse", icon: "🔁" },
+        { type: "game", text: "Mini Game", icon: "🎮" },
+        { type: "miss", text: "Miss Turn", icon: "💤" },
+        { type: "backward", text: "Go Back", icon: "🔙" },
+        { type: "dare", text: "Dare", icon: "🔥" },
+        { type: "challenge", text: "Challenge", icon: "💥" },
+        { type: "truth", text: "Truth", icon: "🤔" },
+        { type: "safe", text: "Safe", icon: "🛡" },
+        { type: "backward", text: "Go Back", icon: "🔙" },
+        { type: "dare", text: "Dare", icon: "🔥" },
+        { type: "skip", text: "Skip", icon: "⏩" },
+        { type: "challenge", text: "Challenge", icon: "💥" },
+        { type: "card", text: "Card", icon: "💳" },
+        { type: "truth", text: "Truth", icon: "🤔" },
+        { type: "game", text: "Mini Game", icon: "🎮" },
+        { type: "end", text: "End", icon: "🏁" },
+      ];
+
+      const dares = [
+        "Say the alphabet backward.",
+        "Talk in a robot voice until your next turn.",
+        "Do 10 jumping jacks and shout your favorite snack.",
+        "Let someone draw on your hand with a pen.",
+        "Imitate any teacher for 10 seconds.",
+        "Sing a random song dramatically.",
+        "Pretend you're a model for 5 seconds.",
+        "Tell one funny childhood memory.",
+        "Dance like a chicken for 10 seconds.",
+        "Make a funny face and keep it till your next turn.",
+      ];
+
+      const truths = [
+        "What is your most embarrassing moment?",
+        "Who is your secret crush?",
+        "What's the biggest lie you've ever told?",
+        "What's the most trouble you've ever been in?",
+        "What's something you're glad your parents don't know about you?",
+        "What's the worst thing you've ever done to someone?",
+        "What's your biggest fear?",
+        "What's the most childish thing you still do?",
+        "What's the strangest dream you've ever had?",
+        "If you could swap lives with someone for a day, who would it be?",
+      ];
+
+      const miniGames = [
+        {
+          name: "Tongue Twister",
+          description:
+            "Say 'Red lorry yellow lorry' 3 times fast without mistakes!",
+          instruction:
+            "Repeat after me: 'Red lorry, yellow lorry' three times as fast as you can!",
+        },
+        {
+          name: "Memory Test",
+          description: "Remember 3 items, then guess which one is missing!",
+          instruction:
+            "I'll show you 3 items. Close your eyes, and I'll remove one. Guess which one is missing!",
+        },
+        {
+          name: "Quiz",
+          description: "Answer a random question correctly!",
+          instruction: "Answer this question: What is 7×8?",
+        },
+      ];
+
+      // Game state
+      let players = [];
+      let currentPlayerIndex = 0;
+      let diceRolled = false;
+      let gameDirection = 1;
+      let skipNextTurn = false;
+      let currentChallenge = null;
+      let lastMoveDirection = "";
+      let lastMoveSpaces = 0;
+
+      // DOM elements
+      const registrationPage = document.getElementById("registration-page");
+      const gamePage = document.getElementById("game-page");
+      const gameBoard = document.getElementById("game-board");
+      const playersInfo = document.getElementById("players-info");
+      const rollBtn = document.getElementById("roll-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const resetBtn = document.getElementById("reset-btn");
+      const diceMove = document.getElementById("dice-move");
+      const diceDirection = document.getElementById("dice-direction");
+      const challengeBox = document.getElementById("challenge-box");
+      const challengeType = document.getElementById("challenge-type");
+      const challengeText = document.getElementById("challenge-text");
+      const currentDirection = document.getElementById("current-direction");
+      const currentMovement = document.getElementById("current-movement");
+      const startGameBtn = document.getElementById("start-game-btn");
+      const player1Name = document.getElementById("player1-name");
+      const player2Name = document.getElementById("player2-name");
+      const player3Name = document.getElementById("player3-name");
+      const player4Name = document.getElementById("player4-name");
+
+      // Initialize the game
+      function initializeGame() {
+        // Get player names from registration
+        const playerNames = [
+          player1Name.value || "Player 1",
+          player2Name.value || "Player 2",
+          player3Name.value || "Player 3",
+          player4Name.value || "Player 4",
+        ];
+
+        // Initialize players
+        players = [
+          {
+            id: 1,
+            name: playerNames[0],
+            position: 0,
+            cards: 5,
+            color: "player-1",
+            isTurn: true,
+            active: true,
+            noCardsLeft: false,
+          },
+          {
+            id: 2,
+            name: playerNames[1],
+            position: 0,
+            cards: 5,
+            color: "player-2",
+            isTurn: false,
+            active: true,
+            noCardsLeft: false,
+          },
+          {
+            id: 3,
+            name: playerNames[2],
+            position: 0,
+            cards: 5,
+            color: "player-3",
+            isTurn: false,
+            active: true,
+            noCardsLeft: false,
+          },
+          {
+            id: 4,
+            name: playerNames[3],
+            position: 0,
+            cards: 5,
+            color: "player-4",
+            isTurn: false,
+            active: true,
+            noCardsLeft: false,
+          },
+        ];
+
+        // Reset game state
+        currentPlayerIndex = 0;
+        diceRolled = false;
+        gameDirection = 1;
+        skipNextTurn = false;
+        currentChallenge = null;
+        lastMoveDirection = "";
+        lastMoveSpaces = 0;
+
+        // Show game page, hide registration
+        registrationPage.classList.add("hidden");
+        gamePage.classList.remove("hidden");
+
+        // Initialize board
+        initializeBoard();
+
+        // Reset dice
+        diceMove.textContent = "1";
+        diceDirection.textContent = "1";
+
+        // Reset controls
+        rollBtn.disabled = false;
+        nextBtn.disabled = true;
+
+        // Reset direction display
+        currentDirection.textContent = "-";
+        currentMovement.textContent = "-";
+
+        // Show welcome message
+        challengeType.textContent = "WELCOME TO ROLL OR REGRET!";
+        challengeText.textContent = `${players[0].name} starts first! Roll the dice to begin.`;
+      }
+
+      // Initialize the game board
+      function initializeBoard() {
+        gameBoard.innerHTML = "";
+
+        boardLayout.forEach((cell, index) => {
+          const cellElement = document.createElement("div");
+          cellElement.className = `cell ${cell.type}`;
+          cellElement.innerHTML = `
+                    <div class="cell-icon">${cell.icon}</div>
+                    <div>${cell.text}</div>
+                `;
+          cellElement.dataset.index = index;
+
+          // Add players to their positions
+          players.forEach((player) => {
+            if (player.position === index && player.active) {
+              const playerElement = document.createElement("div");
+              playerElement.className = `player ${player.color}`;
+              playerElement.dataset.player = player.id;
+              cellElement.appendChild(playerElement);
+            }
+          });
+
+          gameBoard.appendChild(cellElement);
+        });
+
+        updatePlayersInfo();
+      }
+
+      // Update players information display
+      function updatePlayersInfo() {
+        playersInfo.innerHTML = "";
+
+        players.forEach((player) => {
+          if (!player.active) return;
+
+          const playerInfo = document.createElement("div");
+          playerInfo.className = `player-info ${
+            player.isTurn ? "player-turn" : ""
+          }`;
+
+          // Create card symbols
+          let cardSymbols = "";
+          for (let i = 0; i < player.cards; i++) {
+            cardSymbols += '<span class="card-symbol">💳</span>';
+          }
+
+          // Add warning if player has no cards left
+          let warningText = "";
+          if (player.noCardsLeft) {
+            warningText =
+              '<div style="color: #FF9800; font-size: 0.8rem;">No Cards Left!</div>';
+          }
+
+          playerInfo.innerHTML = `
+                    <div class="player-color ${player.color}"></div>
+                    <div class="player-name">${player.name}</div>
+                    <div class="player-cards">${cardSymbols}</div>
+                    ${warningText}
+                `;
+
+          playersInfo.appendChild(playerInfo);
+        });
+      }
+
+      // Roll the dice
+      function rollDice() {
+        if (diceRolled) return;
+
+        diceRolled = true;
+        rollBtn.disabled = true;
+
+        // Add rolling animation
+        diceMove.classList.add("rolling");
+        diceDirection.classList.add("rolling");
+
+        // Roll for 1 second then show result
+        setTimeout(() => {
+          const moveValue = Math.floor(Math.random() * 6) + 1;
+          const directionValue = Math.floor(Math.random() * 6) + 1;
+          const direction = directionValue % 2 === 0 ? "forward" : "backward";
+
+          diceMove.textContent = moveValue;
+          diceDirection.textContent = directionValue;
+
+          diceMove.classList.remove("rolling");
+          diceDirection.classList.remove("rolling");
+
+          // Update direction display
+          currentDirection.textContent = direction;
+          currentMovement.textContent = moveValue;
+          currentDirection.className =
+            direction === "forward"
+              ? "direction-forward"
+              : "direction-backward";
+
+          // Store movement info for display
+          lastMoveDirection = direction;
+          lastMoveSpaces = moveValue;
+
+          // Move player
+          movePlayer(moveValue, direction);
+        }, 1000);
+      }
+
+      // Move the current player
+      function movePlayer(moveSpaces, direction) {
+        const currentPlayer = players[currentPlayerIndex];
+        const directionMultiplier = direction === "forward" ? 1 : -1;
+        let newPosition =
+          currentPlayer.position + moveSpaces * directionMultiplier;
+
+        // Ensure position stays within board bounds
+        if (newPosition < 0) {
+          newPosition = 0;
+        } else if (newPosition >= boardLayout.length) {
+          newPosition = boardLayout.length - 1;
+        }
+
+        // Update player position
+        currentPlayer.position = newPosition;
+
+        // Update board display
+        initializeBoard();
+
+        // Check if player reached the end
+        if (newPosition === boardLayout.length - 1) {
+          endGame(currentPlayer);
+          return;
+        }
+
+        // Check if player landed on a special cell
+        const landedCell = boardLayout[newPosition];
+
+        // Show challenge based on cell type
+        handleCellAction(landedCell.type, newPosition, direction, moveSpaces);
+      }
+
+      // Handle actions based on cell type
+      function handleCellAction(cellType, position, direction, spaces) {
+        let challenge = "";
+        let type = "";
+        let options = "";
+        const currentPlayer = players[currentPlayerIndex];
+
+        // Check if player has no cards left
+        const hasNoCards = currentPlayer.noCardsLeft;
+
+        switch (cellType) {
+          case "dare":
+            type = "DARE";
+            challenge = dares[Math.floor(Math.random() * dares.length)];
+            if (hasNoCards) {
+              options = `
+                            <div class="card-actions">
+                                <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">Do Dare</button>
+                            </div>
+                            <p style="color: #FF9800; margin-top: 10px;">You have no cards left - you must complete the challenge!</p>
+                        `;
+            } else {
+              options = `
+                            <div class="card-actions">
+                                <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">Do Dare</button>
+                                <button class="card-action-btn use-card-btn" onclick="useCard()">Use Card Instead</button>
+                            </div>
+                        `;
+            }
+            break;
+          case "truth":
+            type = "TRUTH";
+            challenge = truths[Math.floor(Math.random() * truths.length)];
+            if (hasNoCards) {
+              options = `
+                            <div class="card-actions">
+                                <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">Answer Truth</button>
+                            </div>
+                            <p style="color: #FF9800; margin-top: 10px;">You have no cards left - you must complete the challenge!</p>
+                        `;
+            } else {
+              options = `
+                            <div class="card-actions">
+                                <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">Answer Truth</button>
+                                <button class="card-action-btn use-card-btn" onclick="useCard()">Use Card Instead</button>
+                            </div>
+                        `;
+            }
+            break;
+          case "game":
+            const game =
+              miniGames[Math.floor(Math.random() * miniGames.length)];
+            type = "MINI GAME";
+            challenge = `${game.name}: ${game.description}`;
+            options = `
+                        <div class="card-actions">
+                            <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">I Won!</button>
+                            <button class="card-action-btn use-card-btn" onclick="completeChallenge(false)">I Lost</button>
+                        </div>
+                    `;
+            break;
+          case "challenge":
+            type = "CHALLENGE";
+            challenge = "Challenge another player to a dance-off!";
+            if (hasNoCards) {
+              options = `
+                            <div class="card-actions">
+                                <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">Accept Challenge</button>
+                            </div>
+                            <p style="color: #FF9800; margin-top: 10px;">You have no cards left - you must complete the challenge!</p>
+                        `;
+            } else {
+              options = `
+                            <div class="card-actions">
+                                <button class="card-action-btn do-challenge-btn" onclick="completeChallenge(true)">Accept Challenge</button>
+                                <button class="card-action-btn use-card-btn" onclick="useCard()">Use Card Instead</button>
+                            </div>
+                        `;
+            }
+            break;
+          case "skip":
+            type = "SKIP";
+            challenge = "You get to skip the next player's turn!";
+            skipNextTurn = true;
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+            break;
+          case "reverse":
+            type = "REVERSE";
+            challenge = "The game direction is now reversed!";
+            gameDirection *= -1;
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+            break;
+          case "miss":
+            type = "MISS A TURN";
+            challenge = "You miss your next turn!";
+            skipNextTurn = true;
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+            break;
+          case "card":
+            type = "CARD REWARD";
+            challenge = "You get an extra card!";
+            players[currentPlayerIndex].cards++;
+            // If player had no cards left, reset the flag
+            if (players[currentPlayerIndex].noCardsLeft) {
+              players[currentPlayerIndex].noCardsLeft = false;
+            }
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+            break;
+          case "safe":
+            type = "SAFE ZONE";
+            challenge = "Nothing happens this turn. You're safe!";
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+            break;
+          case "backward":
+            type = "GO BACK!";
+            challenge =
+              "Oh no! You landed on a backward space. Move back 2 spaces!";
+            // Move player backward
+            setTimeout(() => {
+              movePlayer(2, "backward");
+            }, 2000);
+            return; // Don't show the normal challenge options
+          case "start":
+            type = "START";
+            challenge = "You're at the start. Get ready for challenges ahead!";
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+            break;
+          default:
+            type = "GAME";
+            challenge = "Keep playing and have fun!";
+            setTimeout(() => {
+              completeChallenge(true);
+            }, 2000);
+        }
+
+        challengeType.textContent = type;
+        challengeText.innerHTML = challenge + options;
+
+        // Store current challenge info
+        currentChallenge = { type: cellType, completed: false };
+      }
+
+      // Complete a challenge
+      function completeChallenge(success) {
+        if (currentChallenge && !currentChallenge.completed) {
+          currentChallenge.completed = true;
+
+          if (success) {
+            challengeType.textContent = "CHALLENGE COMPLETED!";
+            challengeText.textContent =
+              "Well done! You completed the challenge.";
+          } else {
+            challengeType.textContent = "CHALLENGE FAILED";
+            challengeText.textContent =
+              "You failed the challenge and lost a card!";
+            players[currentPlayerIndex].cards--;
+
+            // Check if player is out of cards
+            if (players[currentPlayerIndex].cards <= 0) {
+              players[currentPlayerIndex].noCardsLeft = true;
+              players[currentPlayerIndex].cards = 3; // Reset to 3 cards
+              challengeText.textContent +=
+                " You're out of cards! Cards reset to 3, but you must complete all challenges now!";
+            }
+          }
+
+          // Enable next button
+          nextBtn.disabled = false;
+          updatePlayersInfo();
+        }
+      }
+
+      // Use a card instead of doing a challenge
+      function useCard() {
+        if (
+          players[currentPlayerIndex].cards > 0 &&
+          !players[currentPlayerIndex].noCardsLeft
+        ) {
+          players[currentPlayerIndex].cards--;
+          challengeType.textContent = "CARD USED";
+          challengeText.textContent = "You used a card to skip the challenge.";
+
+          // Check if player is out of cards
+          if (players[currentPlayerIndex].cards <= 0) {
+            players[currentPlayerIndex].noCardsLeft = true;
+            players[currentPlayerIndex].cards = 3; // Reset to 3 cards
+            challengeText.textContent +=
+              " You're out of cards! Cards reset to 3, but you must complete all challenges now!";
+          }
+
+          // Enable next button
+          nextBtn.disabled = false;
+          updatePlayersInfo();
+        } else {
+          challengeText.textContent =
+            "You don't have any cards left! You must complete the challenge.";
+        }
+      }
+
+      // Move to next player's turn
+      function nextTurn() {
+        // Reset dice
+        diceMove.textContent = "1";
+        diceDirection.textContent = "1";
+
+        // Update current player
+        players[currentPlayerIndex].isTurn = false;
+
+        // Handle skip turn
+        if (skipNextTurn) {
+          skipNextTurn = false;
+          currentPlayerIndex = getNextPlayerIndex();
+        }
+
+        // Get next player based on game direction
+        currentPlayerIndex = getNextPlayerIndex();
+        players[currentPlayerIndex].isTurn = true;
+
+        // Reset controls
+        diceRolled = false;
+        rollBtn.disabled = false;
+        nextBtn.disabled = true;
+
+        // Reset direction display
+        currentDirection.textContent = "-";
+        currentMovement.textContent = "-";
+        currentDirection.className = "";
+
+        // Update display
+        updatePlayersInfo();
+
+        // Show whose turn it is
+        challengeType.textContent = "NEXT PLAYER";
+        challengeText.textContent = `${players[currentPlayerIndex].name}'s turn! Roll the dice.`;
+
+        // Reset current challenge
+        currentChallenge = null;
+      }
+
+      // Get the next player index based on game direction
+      function getNextPlayerIndex() {
+        let nextIndex = currentPlayerIndex;
+        let attempts = 0;
+
+        do {
+          nextIndex =
+            (nextIndex + gameDirection + players.length) % players.length;
+          attempts++;
+
+          // Prevent infinite loop if all players are inactive
+          if (attempts > players.length) {
+            break;
+          }
+        } while (!players[nextIndex].active);
+
+        return nextIndex;
+      }
+
+      // End the game
+      function endGame(winner) {
+        challengeType.textContent = "GAME OVER!";
+        challengeText.textContent = `Congratulations ${winner.name}! You reached the end and won the game!`;
+
+        rollBtn.disabled = true;
+        nextBtn.disabled = true;
+      }
+
+      // Reset the game
+      function resetGame() {
+        // Show registration page again
+        registrationPage.classList.remove("hidden");
+        gamePage.classList.add("hidden");
+      }
+
+      // Event listeners
+      rollBtn.addEventListener("click", rollDice);
+      nextBtn.addEventListener("click", nextTurn);
+      resetBtn.addEventListener("click", resetGame);
+      diceMove.addEventListener("click", rollDice);
+      diceDirection.addEventListener("click", rollDice);
+      startGameBtn.addEventListener("click", initializeGame);
+
+      // Allow Enter key to start game
+      document.addEventListener("keydown", function (event) {
+        if (
+          event.key === "Enter" &&
+          !registrationPage.classList.contains("hidden")
+        ) {
+          initializeGame();
+        }
+      });
+    </script>
+  </body>
+</html>
