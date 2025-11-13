@@ -48,6 +48,154 @@
         padding: 20px;
       }
 
+      /* Login Page Styles */
+      .login-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 80vh;
+        gap: 30px;
+      }
+
+      .login-card {
+        background: var(--card-bg);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 450px;
+        width: 100%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border: 1px solid var(--card-border);
+      }
+
+      .login-title {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(to right, #ff6b6b, #ffd93d);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .login-subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 30px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+        text-align: left;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        transition: all 0.3s ease;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.15);
+      }
+
+      .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(to right, var(--accent), #ff8e53);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-bottom: 20px;
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      }
+
+      .divider {
+        text-align: center;
+        margin: 20px 0;
+        position: relative;
+      }
+
+      .divider::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .divider span {
+        background: var(--primary);
+        padding: 0 15px;
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .google-btn {
+        width: 100%;
+        padding: 15px;
+        background: white;
+        color: #333;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .google-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .login-links {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .login-link {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        margin: 0 10px;
+        transition: color 0.3s ease;
+      }
+
+      .login-link:hover {
+        color: white;
+        text-decoration: underline;
+      }
+
       /* Registration Page Styles */
       .registration-container {
         display: flex;
@@ -450,6 +598,42 @@
         background: linear-gradient(to right, #ff6b6b, #ffd93d);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
+      }
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), #ff8e53);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .user-name {
+        font-weight: 600;
+      }
+
+      .logout-btn {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        background: rgba(255, 255, 255, 0.3);
       }
 
       .online-status {
@@ -1021,6 +1205,53 @@
         font-size: 0.9rem;
       }
 
+      /* Forgot Password Modal */
+      .forgot-password-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .forgot-password-modal.show {
+        display: flex;
+      }
+
+      .forgot-password-card {
+        background: white;
+        color: #333;
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 450px;
+        width: 90%;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .forgot-password-title {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+        text-align: center;
+      }
+
+      .forgot-password-text {
+        margin-bottom: 20px;
+        text-align: center;
+        opacity: 0.8;
+      }
+
+      .forgot-password-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
       /* Responsive Design */
       @media (max-width: 1200px) {
         .game-container {
@@ -1060,6 +1291,11 @@
           flex-direction: column;
           gap: 15px;
           text-align: center;
+        }
+
+        .user-info {
+          flex-direction: column;
+          gap: 10px;
         }
 
         .board {
@@ -1105,13 +1341,141 @@
         .card-actions {
           flex-direction: column;
         }
+
+        .login-card {
+          padding: 30px 20px;
+        }
       }
     </style>
   </head>
   <body>
     <div class="container">
+      <!-- Login Page -->
+      <div id="login-page">
+        <div class="login-container">
+          <div class="login-card">
+            <h1 class="login-title">Roll or Regret</h1>
+            <p class="login-subtitle">Sign in to start playing!</p>
+
+            <form id="login-form">
+              <div class="form-group">
+                <label class="form-label" for="login-email">Email</label>
+                <input
+                  type="email"
+                  class="form-input"
+                  id="login-email"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="login-password">Password</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  id="login-password"
+                  placeholder="Enter your password"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="login-btn">Sign In</button>
+            </form>
+
+            <div class="divider">
+              <span>or continue with</span>
+            </div>
+
+            <button class="google-btn" onclick="loginWithGoogle()">
+              <img
+                src="https://developers.google.com/identity/images/g-logo.png"
+                alt="Google"
+                style="width: 20px; height: 20px"
+              />
+              Sign in with Google
+            </button>
+
+            <div class="login-links">
+              <a href="#" class="login-link" onclick="showForgotPassword()"
+                >Forgot Password?</a
+              >
+              <a href="#" class="login-link" onclick="showSignup()"
+                >Create Account</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signup Page (Initially Hidden) -->
+      <div id="signup-page" class="hidden">
+        <div class="login-container">
+          <div class="login-card">
+            <h1 class="login-title">Create Account</h1>
+            <p class="login-subtitle">Join the Roll or Regret community!</p>
+
+            <form id="signup-form">
+              <div class="form-group">
+                <label class="form-label" for="signup-name">Full Name</label>
+                <input
+                  type="text"
+                  class="form-input"
+                  id="signup-name"
+                  placeholder="Enter your full name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-email">Email</label>
+                <input
+                  type="email"
+                  class="form-input"
+                  id="signup-email"
+                  placeholder="Enter your email"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-password">Password</label>
+                <input
+                  type="password"
+                  class="form-input"
+                  id="signup-password"
+                  placeholder="Create a password"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="signup-confirm-password"
+                  >Confirm Password</label
+                >
+                <input
+                  type="password"
+                  class="form-input"
+                  id="signup-confirm-password"
+                  placeholder="Confirm your password"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="login-btn">Create Account</button>
+            </form>
+
+            <div class="login-links">
+              <a href="#" class="login-link" onclick="showLogin()"
+                >Already have an account? Sign In</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Registration Page -->
-      <div id="registration-page">
+      <div id="registration-page" class="hidden">
         <div class="registration-container">
           <div class="game-header">
             <h1 class="game-title">Roll or Regret</h1>
@@ -1121,6 +1485,11 @@
           </div>
 
           <div class="registration-card">
+            <div class="user-info" style="justify-content: center; margin-bottom: 20px;">
+              <div class="user-avatar" id="user-avatar">U</div>
+              <div class="user-name" id="user-display-name">User</div>
+            </div>
+
             <h2 class="registration-title">Choose Game Mode</h2>
 
             <div class="game-modes">
@@ -1255,6 +1624,11 @@
       <div id="game-page" class="hidden">
         <div class="game-header">
           <h1 class="game-title-small">Roll or Regret</h1>
+          <div class="user-info">
+            <div class="user-avatar" id="game-user-avatar">U</div>
+            <div class="user-name" id="game-user-name">User</div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
           <div class="online-status" id="online-status">
             <div class="status-indicator"></div>
             <span id="status-text">Offline Mode</span>
@@ -1406,12 +1780,52 @@
         </div>
       </div>
 
+      <!-- Forgot Password Modal -->
+      <div class="forgot-password-modal" id="forgot-password-modal">
+        <div class="forgot-password-card">
+          <h2 class="forgot-password-title">Reset Password</h2>
+          <p class="forgot-password-text">
+            Enter your email address and we'll send you a password reset link.
+          </p>
+
+          <div class="form-group">
+            <label class="form-label" for="forgot-email">Email</label>
+            <input
+              type="email"
+              class="form-input"
+              id="forgot-email"
+              placeholder="Enter your email"
+              style="color: #333; background: white; border: 2px solid #ddd;"
+            />
+          </div>
+
+          <div class="forgot-password-actions">
+            <button
+              class="payment-btn payment-cancel"
+              onclick="hideForgotPassword()"
+            >
+              Cancel
+            </button>
+            <button
+              class="payment-btn payment-confirm"
+              onclick="sendPasswordReset()"
+            >
+              Send Reset Link
+            </button>
+          </div>
+        </div>
+      </div>
+
       <footer>
         <p>Have fun and play responsibly! 😊</p>
       </footer>
     </div>
 
     <script>
+      // User authentication state
+      let currentUser = null;
+      let users = JSON.parse(localStorage.getItem('rollOrRegretUsers')) || [];
+
       // Game data
       const boardLayout = [
         { type: "start", text: "Start", icon: "🚩" },
@@ -1444,6 +1858,36 @@
         { type: "game", text: "Mini Game", icon: "🎮" },
         { type: "end", text: "End", icon: "🏁" },
       ];
+
+      // Function to create a balanced board with limited special spaces
+      function createBalancedBoard() {
+        const balancedBoard = [...boardLayout];
+
+        // Count special spaces
+        let startCount = 0;
+        let skipCount = 0;
+
+        // Replace excess special spaces with regular spaces
+        for (let i = 0; i < balancedBoard.length; i++) {
+          if (balancedBoard[i].type === "start") {
+            startCount++;
+            if (startCount > 1) {
+              // Replace extra start spaces with safe spaces
+              balancedBoard[i] = { type: "safe", text: "Safe", icon: "🛡" };
+            }
+          }
+
+          if (balancedBoard[i].type === "skip") {
+            skipCount++;
+            if (skipCount > 2) {
+              // Replace extra skip spaces with card spaces
+              balancedBoard[i] = { type: "card", text: "Card", icon: "💳" };
+            }
+          }
+        }
+
+        return balancedBoard;
+      }
 
       const dares = [
         "Say the alphabet backward.",
@@ -1505,11 +1949,14 @@
       let roomCode = "";
       let matchmakingInterval = null;
       let hasPremiumAccess = false;
+      let currentBoard = [];
 
       // Chat state
       let chatMessages = [];
 
       // DOM elements
+      const loginPage = document.getElementById("login-page");
+      const signupPage = document.getElementById("signup-page");
       const registrationPage = document.getElementById("registration-page");
       const gamePage = document.getElementById("game-page");
       const gameBoard = document.getElementById("game-board");
@@ -1552,6 +1999,174 @@
       const paymentModal = document.getElementById("payment-modal");
       const paymentCancel = document.getElementById("payment-cancel");
       const paymentConfirm = document.getElementById("payment-confirm");
+      const userAvatar = document.getElementById("user-avatar");
+      const userDisplayName = document.getElementById("user-display-name");
+      const gameUserAvatar = document.getElementById("game-user-avatar");
+      const gameUserName = document.getElementById("game-user-name");
+      const forgotPasswordModal = document.getElementById("forgot-password-modal");
+
+      // Login functionality
+      document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        loginUser(email, password);
+      });
+
+      // Signup functionality
+      document.getElementById('signup-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+        const confirmPassword = document.getElementById('signup-confirm-password').value;
+        
+        if (password !== confirmPassword) {
+          alert('Passwords do not match!');
+          return;
+        }
+        
+        registerUser(name, email, password);
+      });
+
+      // User authentication functions
+      function registerUser(name, email, password) {
+        // Check if user already exists
+        if (users.find(user => user.email === email)) {
+          alert('User with this email already exists!');
+          return;
+        }
+
+        // Create new user
+        const newUser = {
+          id: Date.now().toString(),
+          name: name,
+          email: email,
+          password: password, // In real app, this should be hashed
+          avatar: name.charAt(0).toUpperCase(),
+          createdAt: new Date().toISOString(),
+          hasPremium: false
+        };
+
+        users.push(newUser);
+        localStorage.setItem('rollOrRegretUsers', JSON.stringify(users));
+        
+        // Auto login after registration
+        currentUser = newUser;
+        showRegistrationPage();
+        alert('Account created successfully! Welcome to Roll or Regret!');
+      }
+
+      function loginUser(email, password) {
+        const user = users.find(u => u.email === email && u.password === password);
+        
+        if (user) {
+          currentUser = user;
+          showRegistrationPage();
+        } else {
+          alert('Invalid email or password!');
+        }
+      }
+
+      function loginWithGoogle() {
+        // Mock Google login - in real app, use Google OAuth
+        const mockGoogleUser = {
+          id: 'google_' + Date.now(),
+          name: 'Google User',
+          email: 'googleuser@example.com',
+          avatar: 'G',
+          createdAt: new Date().toISOString(),
+          hasPremium: false
+        };
+
+        // Check if user exists, if not create one
+        let user = users.find(u => u.email === mockGoogleUser.email);
+        if (!user) {
+          users.push(mockGoogleUser);
+          localStorage.setItem('rollOrRegretUsers', JSON.stringify(users));
+          user = mockGoogleUser;
+        }
+
+        currentUser = user;
+        showRegistrationPage();
+        alert('Signed in with Google successfully!');
+      }
+
+      function logout() {
+        currentUser = null;
+        showLoginPage();
+      }
+
+      function showForgotPassword() {
+        forgotPasswordModal.classList.add('show');
+      }
+
+      function hideForgotPassword() {
+        forgotPasswordModal.classList.remove('show');
+      }
+
+      function sendPasswordReset() {
+        const email = document.getElementById('forgot-email').value;
+        if (email) {
+          alert(`Password reset link has been sent to ${email}`);
+          hideForgotPassword();
+        } else {
+          alert('Please enter your email address');
+        }
+      }
+
+      // Page navigation functions
+      function showLoginPage() {
+        loginPage.classList.remove('hidden');
+        signupPage.classList.add('hidden');
+        registrationPage.classList.add('hidden');
+        gamePage.classList.add('hidden');
+      }
+
+      function showSignupPage() {
+        loginPage.classList.add('hidden');
+        signupPage.classList.remove('hidden');
+        registrationPage.classList.add('hidden');
+        gamePage.classList.add('hidden');
+      }
+
+      function showRegistrationPage() {
+        if (!currentUser) {
+          showLoginPage();
+          return;
+        }
+
+        loginPage.classList.add('hidden');
+        signupPage.classList.add('hidden');
+        registrationPage.classList.remove('hidden');
+        gamePage.classList.add('hidden');
+
+        // Update user info
+        userAvatar.textContent = currentUser.avatar;
+        userDisplayName.textContent = currentUser.name;
+        gameUserAvatar.textContent = currentUser.avatar;
+        gameUserName.textContent = currentUser.name;
+
+        // Set player 1 name to current user's name
+        player1Name.value = currentUser.name;
+      }
+
+      function showGamePage() {
+        loginPage.classList.add('hidden');
+        signupPage.classList.add('hidden');
+        registrationPage.classList.add('hidden');
+        gamePage.classList.remove('hidden');
+      }
+
+      // Override existing showLogin and showSignup functions
+      function showLogin() {
+        showLoginPage();
+      }
+
+      function showSignup() {
+        showSignupPage();
+      }
 
       // Game mode selection
       modeOffline.addEventListener("click", function () {
@@ -1618,6 +2233,15 @@
         setTimeout(() => {
           // Simulate successful payment
           hasPremiumAccess = true;
+          if (currentUser) {
+            currentUser.hasPremium = true;
+            // Update user in storage
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+              users[userIndex].hasPremium = true;
+              localStorage.setItem('rollOrRegretUsers', JSON.stringify(users));
+            }
+          }
           hidePaymentModal();
           selectMode("live");
           startGameBtn.disabled = false;
@@ -1848,9 +2472,11 @@
         lastMoveDirection = "";
         lastMoveSpaces = 0;
 
+        // Create balanced board with limited special spaces
+        currentBoard = createBalancedBoard();
+
         // Show game page, hide registration
-        registrationPage.classList.add("hidden");
-        gamePage.classList.remove("hidden");
+        showGamePage();
 
         // Update online status
         if (gameMode === "offline") {
@@ -1897,7 +2523,7 @@
       function initializeBoard() {
         gameBoard.innerHTML = "";
 
-        boardLayout.forEach((cell, index) => {
+        currentBoard.forEach((cell, index) => {
           const cellElement = document.createElement("div");
           cellElement.className = `cell ${cell.type}`;
           cellElement.innerHTML = `
@@ -2016,8 +2642,8 @@
         // Ensure position stays within board bounds
         if (newPosition < 0) {
           newPosition = 0;
-        } else if (newPosition >= boardLayout.length) {
-          newPosition = boardLayout.length - 1;
+        } else if (newPosition >= currentBoard.length) {
+          newPosition = currentBoard.length - 1;
         }
 
         // Update player position
@@ -2027,13 +2653,13 @@
         initializeBoard();
 
         // Check if player reached the end
-        if (newPosition === boardLayout.length - 1) {
+        if (newPosition === currentBoard.length - 1) {
           endGame(currentPlayer);
           return;
         }
 
         // Check if player landed on a special cell
-        const landedCell = boardLayout[newPosition];
+        const landedCell = currentBoard[newPosition];
 
         // Show challenge based on cell type
         handleCellAction(landedCell.type, newPosition, direction, moveSpaces);
@@ -2350,8 +2976,7 @@
       // Reset the game
       function resetGame() {
         // Show registration page again
-        registrationPage.classList.remove("hidden");
-        gamePage.classList.add("hidden");
+        showRegistrationPage();
 
         // Clear chat
         chatMessages = [];
@@ -2394,7 +3019,7 @@
       function sendChatMessage() {
         const message = chatInput.value.trim();
         if (message) {
-          addChatMessage(message, "own", players[0].name);
+          addChatMessage(message, "own", currentUser ? currentUser.name : "You");
           chatInput.value = "";
 
           // In a real implementation, you would send this to other players via WebSocket
@@ -2413,7 +3038,7 @@
                 responses[Math.floor(Math.random() * responses.length)];
               const randomPlayer =
                 players[Math.floor(Math.random() * players.length)].name;
-              if (randomPlayer !== players[0].name) {
+              if (randomPlayer !== (currentUser ? currentUser.name : "You")) {
                 addChatMessage(randomResponse, "other", randomPlayer);
               }
             }, 1000 + Math.random() * 2000);
@@ -2423,6 +3048,12 @@
 
       // Start game button handler
       startGameBtn.addEventListener("click", function () {
+        if (!currentUser) {
+          showLoginPage();
+          alert('Please sign in to start playing!');
+          return;
+        }
+
         if (gameMode === "offline") {
           // Offline mode
           const playerNames = [
@@ -2508,6 +3139,56 @@
 
       // Initialize with a room code
       roomCodeField.value = generateRoomCode();
+
+      // Check if user is already logged in
+      window.addEventListener('load', function() {
+        const savedUser = localStorage.getItem('rollOrRegretCurrentUser');
+        if (savedUser) {
+          currentUser = JSON.parse(savedUser);
+          showRegistrationPage();
+        }
+      });
+
+      // Save current user when logging in
+      function setCurrentUser(user) {
+        currentUser = user;
+        localStorage.setItem('rollOrRegretCurrentUser', JSON.stringify(user));
+      }
+
+      // Update all login functions to use setCurrentUser
+      const originalRegisterUser = registerUser;
+      registerUser = function(name, email, password) {
+        const result = originalRegisterUser(name, email, password);
+        if (currentUser) {
+          setCurrentUser(currentUser);
+        }
+        return result;
+      };
+
+      const originalLoginUser = loginUser;
+      loginUser = function(email, password) {
+        const result = originalLoginUser(email, password);
+        if (currentUser) {
+          setCurrentUser(currentUser);
+        }
+        return result;
+      };
+
+      const originalLoginWithGoogle = loginWithGoogle;
+      loginWithGoogle = function() {
+        const result = originalLoginWithGoogle();
+        if (currentUser) {
+          setCurrentUser(currentUser);
+        }
+        return result;
+      };
+
+      // Update logout to clear saved user
+      const originalLogout = logout;
+      logout = function() {
+        localStorage.removeItem('rollOrRegretCurrentUser');
+        originalLogout();
+      };
     </script>
   </body>
 </html>
