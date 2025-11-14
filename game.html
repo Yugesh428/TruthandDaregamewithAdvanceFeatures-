@@ -704,7 +704,7 @@
       .cell.start {
         background: linear-gradient(135deg, var(--success), #2e7d32);
       }
-      .cell.end {
+      .cell.reverse {
         background: linear-gradient(135deg, #ff9800, #e65100);
       }
       .cell.dare {
@@ -719,7 +719,7 @@
       .cell.skip {
         background: linear-gradient(135deg, var(--warning), #ff6f00);
       }
-      .cell.reverse {
+      .cell.truth {
         background: linear-gradient(135deg, #ff5722, #bf360c);
       }
       .cell.miss {
@@ -869,13 +869,6 @@
         width: 100%;
       }
 
-      .direction-forward {
-        color: var(--success);
-      }
-      .direction-backward {
-        color: var(--danger);
-      }
-
       .players-info {
         display: flex;
         flex-direction: column;
@@ -899,6 +892,12 @@
       .player-turn {
         box-shadow: 0 0 0 3px gold;
         background: rgba(255, 215, 0, 0.1);
+      }
+
+      .player-disqualified {
+        opacity: 0.5;
+        background: rgba(255, 0, 0, 0.2);
+        text-decoration: line-through;
       }
 
       .player-color {
@@ -949,6 +948,12 @@
         background: linear-gradient(to right, var(--secondary), #6a11cb);
         color: white;
         box-shadow: 0 4px 10px rgba(37, 117, 252, 0.3);
+      }
+
+      .random-challenge-btn {
+        background: linear-gradient(to right, #9c27b0, #e91e63);
+        color: white;
+        box-shadow: 0 4px 10px rgba(156, 39, 176, 0.3);
       }
 
       .reset-btn {
@@ -1140,6 +1145,41 @@
       .chat-input:focus {
         outline: none;
         box-shadow: 0 0 0 2px var(--secondary);
+      }
+
+      .call-buttons {
+        display: flex;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      .call-btn {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .video-call-btn {
+        background: #e91e63;
+        color: white;
+      }
+
+      .audio-call-btn {
+        background: #4caf50;
+        color: white;
+      }
+
+      .call-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
       }
 
       .send-btn {
@@ -1606,15 +1646,13 @@
           <div class="game-rules">
             <h3>How to Play</h3>
             <ul class="rules-list">
-              <li>Each player starts with 5 cards</li>
-              <li>Roll both dice - one for movement, one for direction</li>
-              <li>
-                Even direction dice = Forward, Odd direction dice = Backward
-              </li>
+              <li>Each player starts with 3 cards</li>
+              <li>Roll the dice to move forward</li>
               <li>Follow the instructions on the space you land on</li>
               <li>If you don't want to do a challenge, use a card instead</li>
-              <li>If you run out of cards, you must complete challenges</li>
-              <li>First player to reach the END wins!</li>
+              <li>If you run out of cards, you're disqualified!</li>
+              <li>Land on REVERSE to go back to start</li>
+              <li>Last player with cards remaining wins!</li>
             </ul>
           </div>
         </div>
@@ -1650,15 +1688,8 @@
                   <div class="dice-label">Movement Dice:</div>
                   <div class="dice" id="dice-move">1</div>
                 </div>
-                <div class="dice-row">
-                  <div class="dice-label">Direction Dice:</div>
-                  <div class="dice" id="dice-direction">1</div>
-                </div>
                 <div class="dice-info">
-                  <span>Direction: <span id="current-direction">-</span></span>
-                  <span
-                    >Movement: <span id="current-movement">-</span> spaces</span
-                  >
+                  <span>Movement: <span id="current-movement">-</span> spaces</span>
                 </div>
               </div>
 
@@ -1666,6 +1697,9 @@
                 <button class="btn roll-btn" id="roll-btn">Roll Dice</button>
                 <button class="btn next-btn" id="next-btn" disabled>
                   Next Player
+                </button>
+                <button class="btn random-challenge-btn" id="random-challenge-btn">
+                  Random Challenge
                 </button>
               </div>
             </div>
@@ -1683,8 +1717,7 @@
                   Welcome to Roll or Regret!
                 </div>
                 <div class="challenge-text" id="challenge-text">
-                  Roll the dice to start your adventure. Complete challenges and
-                  be the first to reach the end!
+                  Roll the dice to start your adventure. Complete challenges and be the last player with cards!
                 </div>
               </div>
             </div>
@@ -1706,6 +1739,14 @@
                 </div>
               </div>
             </div>
+            <div class="call-buttons">
+              <button class="call-btn video-call-btn" onclick="startVideoCall()">
+                📹 Video Call
+              </button>
+              <button class="call-btn audio-call-btn" onclick="startAudioCall()">
+                📞 Audio Call
+              </button>
+            </div>
             <div class="chat-input-container">
               <input
                 type="text"
@@ -1721,18 +1762,14 @@
         <div class="game-rules">
           <h3>Game Rules</h3>
           <ul class="rules-list">
-            <li>Each player starts with 5 cards</li>
-            <li>Roll both dice - one for movement, one for direction</li>
-            <li>
-              Even direction dice = Forward, Odd direction dice = Backward
-            </li>
+            <li>Each player starts with 3 cards</li>
+            <li>Roll the dice to move forward on the board</li>
             <li>Follow the instructions on the space you land on</li>
             <li>If you don't want to do a challenge, use a card instead</li>
-            <li>
-              If you run out of cards, you must complete challenges and cards
-              reduce to 3
-            </li>
-            <li>First player to reach the END wins!</li>
+            <li>If you run out of cards, you're disqualified!</li>
+            <li>Land on REVERSE to go back to start</li>
+            <li>Use Random Challenge for instant fun!</li>
+            <li>Last player with cards remaining wins!</li>
           </ul>
         </div>
       </div>
@@ -1856,7 +1893,7 @@
         { type: "card", text: "Card", icon: "💳" },
         { type: "truth", text: "Truth", icon: "🤔" },
         { type: "game", text: "Mini Game", icon: "🎮" },
-        { type: "end", text: "End", icon: "🏁" },
+        { type: "reverse", text: "Reverse", icon: "🔁" },
       ];
 
       // Function to create a balanced board with limited special spaces
@@ -1936,6 +1973,17 @@
         },
       ];
 
+      const randomChallenges = [
+        { type: "dare", text: "Do 10 pushups right now!" },
+        { type: "truth", text: "What's your most embarrassing nickname?" },
+        { type: "dare", text: "Sing your favorite song in a funny voice!" },
+        { type: "truth", text: "What's the silliest thing you've ever cried about?" },
+        { type: "dare", text: "Do your best impression of a celebrity!" },
+        { type: "truth", text: "What's your guilty pleasure?" },
+        { type: "dare", text: "Let the group give you a new hairstyle!" },
+        { type: "truth", text: "What's the worst date you've ever been on?" },
+      ];
+
       // Game state
       let players = [];
       let currentPlayerIndex = 0;
@@ -1943,13 +1991,13 @@
       let gameDirection = 1;
       let skipNextTurn = false;
       let currentChallenge = null;
-      let lastMoveDirection = "";
       let lastMoveSpaces = 0;
       let gameMode = "offline"; // 'offline', 'friends', 'live'
       let roomCode = "";
       let matchmakingInterval = null;
       let hasPremiumAccess = false;
       let currentBoard = [];
+      let gameActive = true;
 
       // Chat state
       let chatMessages = [];
@@ -1965,11 +2013,9 @@
       const nextBtn = document.getElementById("next-btn");
       const resetBtn = document.getElementById("reset-btn");
       const diceMove = document.getElementById("dice-move");
-      const diceDirection = document.getElementById("dice-direction");
       const challengeBox = document.getElementById("challenge-box");
       const challengeType = document.getElementById("challenge-type");
       const challengeText = document.getElementById("challenge-text");
-      const currentDirection = document.getElementById("current-direction");
       const currentMovement = document.getElementById("current-movement");
       const startGameBtn = document.getElementById("start-game-btn");
       const player1Name = document.getElementById("player1-name");
@@ -2004,6 +2050,7 @@
       const gameUserAvatar = document.getElementById("game-user-avatar");
       const gameUserName = document.getElementById("game-user-name");
       const forgotPasswordModal = document.getElementById("forgot-password-modal");
+      const randomChallengeBtn = document.getElementById("random-challenge-btn");
 
       // Login functionality
       document.getElementById('login-form').addEventListener('submit', function(e) {
@@ -2054,6 +2101,7 @@
         
         // Auto login after registration
         currentUser = newUser;
+        setCurrentUser(newUser);
         showRegistrationPage();
         alert('Account created successfully! Welcome to Roll or Regret!');
       }
@@ -2063,6 +2111,7 @@
         
         if (user) {
           currentUser = user;
+          setCurrentUser(user);
           showRegistrationPage();
         } else {
           alert('Invalid email or password!');
@@ -2089,12 +2138,14 @@
         }
 
         currentUser = user;
+        setCurrentUser(user);
         showRegistrationPage();
         alert('Signed in with Google successfully!');
       }
 
       function logout() {
         currentUser = null;
+        localStorage.removeItem('rollOrRegretCurrentUser');
         showLoginPage();
       }
 
@@ -2166,6 +2217,11 @@
 
       function showSignup() {
         showSignupPage();
+      }
+
+      function setCurrentUser(user) {
+        currentUser = user;
+        localStorage.setItem('rollOrRegretCurrentUser', JSON.stringify(user));
       }
 
       // Game mode selection
@@ -2365,41 +2421,37 @@
             id: 1,
             name: playerNames[0],
             position: 0,
-            cards: 5,
+            cards: 3, // Reduced to 3 cards
             color: "player-1",
             isTurn: true,
             active: true,
-            noCardsLeft: false,
           },
           {
             id: 2,
             name: playerNames[1],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-2",
             isTurn: false,
             active: true,
-            noCardsLeft: false,
           },
           {
             id: 3,
             name: playerNames[2],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-3",
             isTurn: false,
             active: true,
-            noCardsLeft: false,
           },
           {
             id: 4,
             name: playerNames[3],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-4",
             isTurn: false,
             active: true,
-            noCardsLeft: false,
           },
         ];
 
@@ -2420,41 +2472,37 @@
             id: 1,
             name: playerNames[0],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-1",
             isTurn: true,
             active: true,
-            noCardsLeft: false,
           },
           {
             id: 2,
             name: playerNames[1],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-2",
             isTurn: false,
             active: true,
-            noCardsLeft: false,
           },
           {
             id: 3,
             name: playerNames[2],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-3",
             isTurn: false,
             active: true,
-            noCardsLeft: false,
           },
           {
             id: 4,
             name: playerNames[3],
             position: 0,
-            cards: 5,
+            cards: 3,
             color: "player-4",
             isTurn: false,
             active: true,
-            noCardsLeft: false,
           },
         ];
 
@@ -2469,8 +2517,8 @@
         gameDirection = 1;
         skipNextTurn = false;
         currentChallenge = null;
-        lastMoveDirection = "";
         lastMoveSpaces = 0;
+        gameActive = true;
 
         // Create balanced board with limited special spaces
         currentBoard = createBalancedBoard();
@@ -2501,14 +2549,13 @@
 
         // Reset dice
         diceMove.textContent = "1";
-        diceDirection.textContent = "1";
 
         // Reset controls
         rollBtn.disabled = false;
         nextBtn.disabled = true;
+        randomChallengeBtn.disabled = false;
 
-        // Reset direction display
-        currentDirection.textContent = "-";
+        // Reset movement display
         currentMovement.textContent = "-";
 
         // Show welcome message
@@ -2517,6 +2564,7 @@
 
         // Add welcome message to chat
         addSystemMessage("Game started! Good luck everyone! 🎲");
+        addSystemMessage("Remember: Last player with cards wins! 💳");
       }
 
       // Initialize the game board
@@ -2558,7 +2606,7 @@
           const playerInfo = document.createElement("div");
           playerInfo.className = `player-info ${
             player.isTurn ? "player-turn" : ""
-          }`;
+          } ${player.cards <= 0 ? "player-disqualified" : ""}`;
 
           // Create card symbols
           let cardSymbols = "";
@@ -2568,9 +2616,9 @@
 
           // Add warning if player has no cards left
           let warningText = "";
-          if (player.noCardsLeft) {
+          if (player.cards <= 0) {
             warningText =
-              '<div style="color: #FF9800; font-size: 0.8rem;">No Cards Left!</div>';
+              '<div style="color: #FF4444; font-size: 0.8rem; font-weight: bold;">DISQUALIFIED!</div>';
           }
 
           playerInfo.innerHTML = `
@@ -2582,67 +2630,82 @@
 
           playersInfo.appendChild(playerInfo);
         });
+
+        // Check for winner
+        checkForWinner();
+      }
+
+      // Check if there's a winner
+      function checkForWinner() {
+        const activePlayers = players.filter(p => p.active && p.cards > 0);
+        
+        if (activePlayers.length === 1 && gameActive) {
+          // We have a winner!
+          gameActive = false;
+          const winner = activePlayers[0];
+          
+          challengeType.textContent = "🎉 GAME OVER! 🎉";
+          challengeText.textContent = `Congratulations ${winner.name}! You are the last player with cards and win the game!`;
+          
+          rollBtn.disabled = true;
+          nextBtn.disabled = true;
+          randomChallengeBtn.disabled = true;
+
+          addSystemMessage(`🎉 ${winner.name} wins the game as the last player with cards! 🎉`);
+        } else if (activePlayers.length === 0) {
+          // No players left with cards (shouldn't happen normally)
+          challengeType.textContent = "GAME OVER!";
+          challengeText.textContent = "All players are disqualified! The game ends in a draw.";
+          
+          rollBtn.disabled = true;
+          nextBtn.disabled = true;
+          randomChallengeBtn.disabled = true;
+        }
       }
 
       // Roll the dice
       function rollDice() {
-        if (diceRolled) return;
+        if (diceRolled || !gameActive) return;
 
         diceRolled = true;
         rollBtn.disabled = true;
 
         // Add rolling animation
         diceMove.classList.add("rolling");
-        diceDirection.classList.add("rolling");
 
         // Roll for 1 second then show result
         setTimeout(() => {
           const moveValue = Math.floor(Math.random() * 6) + 1;
-          const directionValue = Math.floor(Math.random() * 6) + 1;
-          const direction = directionValue % 2 === 0 ? "forward" : "backward";
 
           diceMove.textContent = moveValue;
-          diceDirection.textContent = directionValue;
-
           diceMove.classList.remove("rolling");
-          diceDirection.classList.remove("rolling");
 
-          // Update direction display
-          currentDirection.textContent = direction;
+          // Update movement display
           currentMovement.textContent = moveValue;
-          currentDirection.className =
-            direction === "forward"
-              ? "direction-forward"
-              : "direction-backward";
 
           // Store movement info for display
-          lastMoveDirection = direction;
           lastMoveSpaces = moveValue;
 
           // Add chat message for online play
           if (gameMode !== "offline") {
             addChatMessage(
-              `${players[currentPlayerIndex].name} rolled ${moveValue} and moves ${direction}!`,
+              `${players[currentPlayerIndex].name} rolled ${moveValue}!`,
               "system"
             );
           }
 
           // Move player
-          movePlayer(moveValue, direction);
+          movePlayer(moveValue);
         }, 1000);
       }
 
       // Move the current player
-      function movePlayer(moveSpaces, direction) {
+      function movePlayer(moveSpaces) {
         const currentPlayer = players[currentPlayerIndex];
-        const directionMultiplier = direction === "forward" ? 1 : -1;
-        let newPosition =
-          currentPlayer.position + moveSpaces * directionMultiplier;
+        let newPosition = currentPlayer.position + moveSpaces;
 
         // Ensure position stays within board bounds
-        if (newPosition < 0) {
-          newPosition = 0;
-        } else if (newPosition >= currentBoard.length) {
+        if (newPosition >= currentBoard.length) {
           newPosition = currentBoard.length - 1;
         }
 
@@ -2652,28 +2715,22 @@
         // Update board display
         initializeBoard();
 
-        // Check if player reached the end
-        if (newPosition === currentBoard.length - 1) {
-          endGame(currentPlayer);
-          return;
-        }
-
         // Check if player landed on a special cell
         const landedCell = currentBoard[newPosition];
 
         // Show challenge based on cell type
-        handleCellAction(landedCell.type, newPosition, direction, moveSpaces);
+        handleCellAction(landedCell.type, newPosition, moveSpaces);
       }
 
       // Handle actions based on cell type
-      function handleCellAction(cellType, position, direction, spaces) {
+      function handleCellAction(cellType, position, spaces) {
         let challenge = "";
         let type = "";
         let options = "";
         const currentPlayer = players[currentPlayerIndex];
 
         // Check if player has no cards left
-        const hasNoCards = currentPlayer.noCardsLeft;
+        const hasNoCards = currentPlayer.cards <= 0;
 
         switch (cellType) {
           case "dare":
@@ -2754,13 +2811,15 @@
             }, 2000);
             break;
           case "reverse":
-            type = "REVERSE";
-            challenge = "The game direction is now reversed!";
-            gameDirection *= -1;
+            type = "REVERSE TO START!";
+            challenge = "Oh no! You landed on a REVERSE space. You're going back to START!";
+            // Move player back to start
             setTimeout(() => {
+              players[currentPlayerIndex].position = 0;
+              initializeBoard();
               completeChallenge(true);
             }, 2000);
-            break;
+            return; // Don't show the normal challenge options
           case "miss":
             type = "MISS A TURN";
             challenge = "You miss your next turn!";
@@ -2773,10 +2832,6 @@
             type = "CARD REWARD";
             challenge = "You get an extra card!";
             players[currentPlayerIndex].cards++;
-            // If player had no cards left, reset the flag
-            if (players[currentPlayerIndex].noCardsLeft) {
-              players[currentPlayerIndex].noCardsLeft = false;
-            }
             setTimeout(() => {
               completeChallenge(true);
             }, 2000);
@@ -2790,11 +2845,10 @@
             break;
           case "backward":
             type = "GO BACK!";
-            challenge =
-              "Oh no! You landed on a backward space. Move back 2 spaces!";
+            challenge = "Oh no! You landed on a backward space. Move back 2 spaces!";
             // Move player backward
             setTimeout(() => {
-              movePlayer(2, "backward");
+              movePlayer(-2);
             }, 2000);
             return; // Don't show the normal challenge options
           case "start":
@@ -2844,15 +2898,13 @@
 
             // Check if player is out of cards
             if (players[currentPlayerIndex].cards <= 0) {
-              players[currentPlayerIndex].noCardsLeft = true;
-              players[currentPlayerIndex].cards = 3; // Reset to 3 cards
-              challengeText.textContent +=
-                " You're out of cards! Cards reset to 3, but you must complete all challenges now!";
+              players[currentPlayerIndex].active = false;
+              challengeText.textContent += " You're out of cards and DISQUALIFIED!";
 
               // Add chat message for online play
               if (gameMode !== "offline") {
                 addChatMessage(
-                  `${players[currentPlayerIndex].name} is out of cards! Cards reset to 3.`,
+                  `${players[currentPlayerIndex].name} is out of cards and DISQUALIFIED! ❌`,
                   "system"
                 );
               }
@@ -2867,20 +2919,25 @@
 
       // Use a card instead of doing a challenge
       function useCard() {
-        if (
-          players[currentPlayerIndex].cards > 0 &&
-          !players[currentPlayerIndex].noCardsLeft
-        ) {
-          players[currentPlayerIndex].cards--;
+        const currentPlayer = players[currentPlayerIndex];
+        
+        if (currentPlayer.cards > 0) {
+          currentPlayer.cards--;
           challengeType.textContent = "CARD USED";
           challengeText.textContent = "You used a card to skip the challenge.";
 
           // Check if player is out of cards
-          if (players[currentPlayerIndex].cards <= 0) {
-            players[currentPlayerIndex].noCardsLeft = true;
-            players[currentPlayerIndex].cards = 3; // Reset to 3 cards
-            challengeText.textContent +=
-              " You're out of cards! Cards reset to 3, but you must complete all challenges now!";
+          if (currentPlayer.cards <= 0) {
+            currentPlayer.active = false;
+            challengeText.textContent += " You're out of cards and DISQUALIFIED!";
+
+            // Add chat message for online play
+            if (gameMode !== "offline") {
+              addChatMessage(
+                `${currentPlayer.name} is out of cards and DISQUALIFIED! ❌`,
+                "system"
+              );
+            }
           }
 
           // Enable next button
@@ -2892,11 +2949,58 @@
         }
       }
 
+      // Random Challenge function
+      function giveRandomChallenge() {
+        if (!gameActive) return;
+
+        const randomChallenge = randomChallenges[Math.floor(Math.random() * randomChallenges.length)];
+        const currentPlayer = players[currentPlayerIndex];
+
+        challengeType.textContent = "RANDOM CHALLENGE!";
+        challengeText.innerHTML = `
+          ${randomChallenge.text}
+          <div class="card-actions">
+            <button class="card-action-btn do-challenge-btn" onclick="completeRandomChallenge(true)">Complete</button>
+            <button class="card-action-btn use-card-btn" onclick="skipRandomChallenge()">Skip with Card</button>
+          </div>
+        `;
+
+        // Store current challenge info
+        currentChallenge = { type: "random", completed: false };
+      }
+
+      function completeRandomChallenge(success) {
+        if (currentChallenge && !currentChallenge.completed) {
+          currentChallenge.completed = true;
+
+          if (success) {
+            challengeType.textContent = "CHALLENGE COMPLETED!";
+            challengeText.textContent = "Well done! You completed the random challenge.";
+
+            // Add chat message for online play
+            if (gameMode !== "offline") {
+              addChatMessage(
+                `${players[currentPlayerIndex].name} completed a random challenge! 🎉`,
+                "system"
+              );
+            }
+          }
+
+          // Enable next button
+          nextBtn.disabled = false;
+        }
+      }
+
+      function skipRandomChallenge() {
+        useCard();
+      }
+
       // Move to next player's turn
       function nextTurn() {
+        if (!gameActive) return;
+
         // Reset dice
         diceMove.textContent = "1";
-        diceDirection.textContent = "1";
 
         // Update current player
         players[currentPlayerIndex].isTurn = false;
@@ -2915,11 +3019,10 @@
         diceRolled = false;
         rollBtn.disabled = false;
         nextBtn.disabled = true;
+        randomChallengeBtn.disabled = false;
 
-        // Reset direction display
-        currentDirection.textContent = "-";
+        // Reset movement display
         currentMovement.textContent = "-";
-        currentDirection.className = "";
 
         // Update display
         updatePlayersInfo();
@@ -2946,31 +3049,16 @@
         let attempts = 0;
 
         do {
-          nextIndex =
-            (nextIndex + gameDirection + players.length) % players.length;
+          nextIndex = (nextIndex + 1) % players.length;
           attempts++;
 
           // Prevent infinite loop if all players are inactive
-          if (attempts > players.length) {
+          if (attempts > players.length * 2) {
             break;
           }
         } while (!players[nextIndex].active);
 
         return nextIndex;
-      }
-
-      // End the game
-      function endGame(winner) {
-        challengeType.textContent = "GAME OVER!";
-        challengeText.textContent = `Congratulations ${winner.name}! You reached the end and won the game!`;
-
-        rollBtn.disabled = true;
-        nextBtn.disabled = true;
-
-        // Add chat message for online play
-        if (gameMode !== "offline") {
-          addChatMessage(`🎉 ${winner.name} won the game! 🎉`, "system");
-        }
       }
 
       // Reset the game
@@ -3046,6 +3134,17 @@
         }
       }
 
+      // Mock call functions
+      function startVideoCall() {
+        alert("📹 Video call connecting...\n\nThis is a mock implementation. In a real app, this would start a video call with other players.");
+        addSystemMessage("📹 Video call started! Join the fun!");
+      }
+
+      function startAudioCall() {
+        alert("📞 Audio call connecting...\n\nThis is a mock implementation. In a real app, this would start an audio call with other players.");
+        addSystemMessage("📞 Audio call started! Let's chat!");
+      }
+
       // Start game button handler
       startGameBtn.addEventListener("click", function () {
         if (!currentUser) {
@@ -3068,41 +3167,37 @@
               id: 1,
               name: playerNames[0],
               position: 0,
-              cards: 5,
+              cards: 3,
               color: "player-1",
               isTurn: true,
               active: true,
-              noCardsLeft: false,
             },
             {
               id: 2,
               name: playerNames[1],
               position: 0,
-              cards: 5,
+              cards: 3,
               color: "player-2",
               isTurn: false,
               active: true,
-              noCardsLeft: false,
             },
             {
               id: 3,
               name: playerNames[2],
               position: 0,
-              cards: 5,
+              cards: 3,
               color: "player-3",
               isTurn: false,
               active: true,
-              noCardsLeft: false,
             },
             {
               id: 4,
               name: playerNames[3],
               position: 0,
-              cards: 5,
+              cards: 3,
               color: "player-4",
               isTurn: false,
               active: true,
-              noCardsLeft: false,
             },
           ];
 
@@ -3119,7 +3214,7 @@
       nextBtn.addEventListener("click", nextTurn);
       resetBtn.addEventListener("click", resetGame);
       diceMove.addEventListener("click", rollDice);
-      diceDirection.addEventListener("click", rollDice);
+      randomChallengeBtn.addEventListener("click", giveRandomChallenge);
       sendBtn.addEventListener("click", sendChatMessage);
       chatInput.addEventListener("keypress", function (e) {
         if (e.key === "Enter") {
@@ -3148,47 +3243,6 @@
           showRegistrationPage();
         }
       });
-
-      // Save current user when logging in
-      function setCurrentUser(user) {
-        currentUser = user;
-        localStorage.setItem('rollOrRegretCurrentUser', JSON.stringify(user));
-      }
-
-      // Update all login functions to use setCurrentUser
-      const originalRegisterUser = registerUser;
-      registerUser = function(name, email, password) {
-        const result = originalRegisterUser(name, email, password);
-        if (currentUser) {
-          setCurrentUser(currentUser);
-        }
-        return result;
-      };
-
-      const originalLoginUser = loginUser;
-      loginUser = function(email, password) {
-        const result = originalLoginUser(email, password);
-        if (currentUser) {
-          setCurrentUser(currentUser);
-        }
-        return result;
-      };
-
-      const originalLoginWithGoogle = loginWithGoogle;
-      loginWithGoogle = function() {
-        const result = originalLoginWithGoogle();
-        if (currentUser) {
-          setCurrentUser(currentUser);
-        }
-        return result;
-      };
-
-      // Update logout to clear saved user
-      const originalLogout = logout;
-      logout = function() {
-        localStorage.removeItem('rollOrRegretCurrentUser');
-        originalLogout();
-      };
     </script>
   </body>
 </html>
